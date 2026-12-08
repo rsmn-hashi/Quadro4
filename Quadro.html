@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The 4 of Us 🌈</title>
+  <style>
+    :root {
+      --bg-rainbow: linear-gradient(135deg, #ffe5ec 0%, #fff3d6 25%, #e2f8e9 50%, #dff0ff 75%, #f0e3ff 100%);
+      --rainbow-bar: linear-gradient(90deg, #ff6b8b, #ffa94d, #51cf66, #4dabf7, #9775fa);
+      --card-white: rgba(255, 255, 255, 0.94);
+      --text-main: #26233d;
+      --text-muted: #5d597a;
+      --border-soft: #e6e1f7;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg-rainbow);
+      min-height: 100vh;
+      color: var(--text-main);
+      padding-bottom: 80px;
+    }
+
+    .rainbow-strip {
+      height: 6px;
+      background: var(--rainbow-bar);
+      width: 100%;
+    }
+
+    .top-bar {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 18px rgba(38, 35, 61, 0.07);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .top-bar-inner {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .site-brand {
+      font-size: 1.4rem;
+      font-weight: 900;
+      background: var(--rainbow-bar);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 0;
+    }
+
+    .lock-btn {
+      background: #f3f0ff;
+      color: #4c3b99;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 28px 20px;
+    }
+
+    .gate-card {
+      background: var(--card-white);
+      border-radius: 26px;
+      padding: 38px 24px;
+      margin-top: 24px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(38, 35, 61, 0.1);
+    }
+
+    .gate-emoji { font-size: 3rem; margin-bottom: 10px; display: block; }
+    .gate-title { font-size: 1.75rem; font-weight: 800; margin: 0 0 8px; }
+    .gate-sub { font-size: 0.95rem; color: var(--text-muted); margin: 0 0 22px; }
+
+    .pin-input {
+      width: 100%;
+      max-width: 240px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 2px solid var(--border-soft);
+      font-size: 1.1rem;
+      text-align: center;
+      letter-spacing: 3px;
+      margin: 0 auto 14px;
+      display: block;
+    }
+
+    .btn-rainbow {
+      background: var(--rainbow-bar);
+      color: #ffffff;
+      border: none;
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(151, 117, 250, 0.3);
+    }
+
+    .error-msg { color: #e03131; font-size: 0.86rem; font-weight: 700; margin: 10px 0 0; min-height: 20px; }
+
+    .main-space { display: none; }
+
+    .squad-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 560px) {
+      .squad-bar { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .friend-badge {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.94rem;
+      box-shadow: 0 4px 12px rgba(38, 35, 61, 0.06);
+      cursor: pointer;
+      border-bottom: 4px solid #ccc;
+    }
+
+    .f-0 { border-color: #ff6b8b; color: #c92a4a; }
+    .f-1 { border-color: #ffa94d; color: #b85d00; }
+    .f-2 { border-color: #4dabf7; color: #1864ab; }
+    .f-3 { border-color: #9775fa; color: #5f3dc4; }
+
+    .composer-card {
+      background: var(--card-white);
+      border-radius: 22px;
+      padding: 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(38, 35, 61, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    input[type="text"], select, textarea, input[type="file"] {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-soft);
+      font-size: 0.94rem;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text-main);
+    }
+
+    .form-row select { flex: 1; min-width: 150px; font-weight: 700; }
+    textarea { min-height: 100px; resize: vertical; line-height: 1.55; }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .pill-btn {
+      border: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--text-main);
+    }
+
+    .pill-btn.active {
+      background: var(--rainbow-bar);
+      color: #ffffff;
+    }
+
+    .post-card {
+      background: var(--card-white);
+      border-radius: 20px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 18px rgba(38, 35, 61, 0.07);
+      border-left: 6px solid #9775fa;
+    }
+
+    .post-card.author-0 { border-left-color: #ff6b8b; }
+    .post-card.author-1 { border-left-color: #ffa94d; }
+    .post-card.author-2 { border-left-color: #4dabf7; }
+    .post-card.author-3 { border-left-color: #9775fa; }
+
+    .post-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .post-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .tag-pill {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f3f0ff;
+      color: #3f3885;
+    }
+
+    .post-title { font-size: 1.16rem; font-weight: 800; margin: 0 0 6px; }
+    .post-body { font-size: 0.96rem; line-height: 1.6; margin: 0 0 10px; white-space: pre-wrap; }
+    .post-media-img { width: 100%; max-height: 380px; object-fit: cover; border-radius: 14px; margin-top: 8px; }
+    .post-media-video { width: 100%; max-height: 380px; border-radius: 14px; margin-top: 8px; }
+    .post-media-audio { width: 100%; height: 38px; margin-top: 8px; }
+
+    .btn-del { background: transparent; border: none; color: #9a95b8; font-size: 0.8rem; cursor: pointer; }
+    .btn-del:hover { color: #e03131; }
+    .empty-box { background: rgba(255,255,255,0.85); border: 2px dashed #d0c7f7; border-radius: 20px; padding: 30px 20px; text-align: center; color: var(--text-muted); }
+  </style>
+</head>
+
+<body>
+
+  <header class="top-bar">
+    <div class="rainbow-strip"></div>
+    <div class="top-bar-inner">
+      <h1 class="site-brand">🌈 The 4 of Us</h1>
+      <button type="button" id="lockNowBtn" class="lock-btn" style="display:none;">🔒 Lock Space</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="gate-card" id="gateCard">
+      <span class="gate-emoji">🌈🔐</span>
+      <h2 class="gate-title">Members Only (Just the 4 of Us)</h2>
+      <p class="gate-sub">Enter the group passcode to enter .</p>
+      <input type="password" id="passInput" class="pin-input" placeholder="••••">
+      <button type="button" id="enterBtn" class="btn-rainbow">Enter Our Space ✨</button>
+      <p class="error-msg" id="gateError"></p>
+    </div>
+
+    <div class="main-space" id="mainSpace">
+      <div class="squad-bar" id="squadBar"></div>
+
+      <div class="composer-card">
+        <div class="form-row">
+          <select id="authorSelect"></select>
+          <select id="typeSelect">
+            <option value="BS">🤪 Random BS</option>
+            <option value="Letters">💌 Letters</option>
+            <option value="Photos">📸 Photos</option>
+            <option value="Videos">🎬 Videos</option>
+            <option value="Audio">🎙️ Audio</option>
+          </select>
+        </div>
+        <input type="text" id="postTitle" placeholder="Title or caption...">
+        <textarea id="postText" placeholder="Write a letter, rant, inside joke, or random BS..."></textarea>
+        <input type="file" id="postFile" accept="image/*,video/*,audio/*">
+        <button type="button" id="postBtn" class="btn-rainbow" style="align-self:flex-end;">Drop It Here 🌈</button>
+      </div>
+
+      <div class="filter-pills" id="filterBar">
+        <button type="button" class="pill-btn active" data-filter="All">🌈 Everything</button>
+        <button type="button" class="pill-btn" data-filter="BS">🤪 Random BS</button>
+        <button type="button" class="pill-btn" data-filter="Letters">💌 Letters</button>
+        <button type="button" class="pill-btn" data-filter="Photos">📸 Photos</button>
+        <button type="button" class="pill-btn" data-filter="Videos">🎬 Videos</button>
+        <button type="button" class="pill-btn" data-filter="Audio">🎙️ Audio</button>
+      </div>
+
+      <div id="feedList"></div>
+    </div>
+  </main>
+
+  <script>
+    const GROUP_PASS = '911612';
+    const NAMES_KEY = 'rainbowSquad_names_v1';
+    const POSTS_KEY = 'rainbowSquad_posts_v1';
+
+    let friends = ['💜 Anica', '❤️ Natalie', ' 💛 Lawrence', '💙 Francis' ];
+    let posts = [];
+    let activeFilter = 'All';
+
+    try {
+      const savedNames = localStorage.getItem(NAMES_KEY);
+      if (savedNames) friends = JSON.parse(savedNames);
+      const savedPosts = localStorage.getItem(POSTS_KEY);
+      if (savedPosts) posts = JSON.parse(savedPosts);
+    } catch (e) {}
+
+    const typeLabels = {
+      BS: '🤪 Random BS',
+      Letters: '💌 Letter',
+      Photos: '📸 Photo',
+      Videos: '🎬 Video',
+      Audio: '🎙️ Audio'
+    };
+
+    function saveAll() {
+      try {
+        localStorage.setItem(NAMES_KEY, JSON.stringify(friends));
+        localStorage.setItem(POSTS_KEY, JSON.stringify(posts));
+      } catch (e) {}
+    }
+
+    function escapeText(str) {
+      const d = document.createElement('div');
+      d.textContent = str;
+      return d.innerHTML;
+    }
+
+    function renderSquad() {
+      const bar = document.getElementById('squadBar');
+      const select = document.getElementById('authorSelect');
+
+      bar.innerHTML = friends.map((name, i) =>
+        '<div class="friend-badge f-' + i + '" data-idx="' + i + '" title="Click to edit name">' + escapeText(name) + '</div>'
+      ).join('');
+
+      select.innerHTML = friends.map((name, i) =>
+        '<option value="' + i + '">' + escapeText(name) + '</option>'
+      ).join('');
+    }
+
+    function renderFeed() {
+      const feed = document.getElementById('feedList');
+      const list = activeFilter === 'All'
+        ? posts
+        : posts.filter(p => p.type === activeFilter);
+
+      if (list.length === 0) {
+        feed.innerHTML = '<div class="empty-box">Nothing dropped here yet. Be the first of the 4 to post something!</div>';
+        return;
+      }
+
+      feed.innerHTML = list.map(p => {
+        let mediaHTML = '';
+        if (p.mediaUrl && p.mediaType.indexOf('image') === 0) {
+          mediaHTML = '<img src="' + p.mediaUrl + '" class="post-media-img" alt="Photo">';
+        } else if (p.mediaUrl && p.mediaType.indexOf('video') === 0) {
+          mediaHTML = '<video controls src="' + p.mediaUrl + '" class="post-media-video"></video>';
+        } else if (p.mediaUrl && p.mediaType.indexOf('audio') === 0) {
+          mediaHTML = '<audio controls src="' + p.mediaUrl + '" class="post-media-audio"></audio>';
+        }
+
+        const authorName = friends[p.authorIdx] || 'Friend';
+
+        return '<div class="post-card author-' + p.authorIdx + '">' +
+          '<div class="post-top">' +
+            '<div class="post-tags">' +
+              '<span class="tag-pill">' + escapeText(authorName) + '</span>' +
+              '<span class="tag-pill">' + (typeLabels[p.type] || p.type) + '</span>' +
+            '</div>' +
+            '<button type="button" class="btn-del" data-id="' + p.id + '">Delete</button>' +
+          '</div>' +
+          (p.title ? '<h3 class="post-title">' + escapeText(p.title) + '</h3>' : '') +
+          (p.text ? '<p class="post-body">' + escapeText(p.text) + '</p>' : '') +
+          mediaHTML +
+        '</div>';
+      }).join('');
+    }
+
+    function tryEnter() {
+      const val = document.getElementById('passInput').value;
+      if (val === GROUP_PASS) {
+        document.getElementById('gateError').textContent = '';
+        document.getElementById('passInput').value = '';
+        document.getElementById('gateCard').style.display = 'none';
+        document.getElementById('mainSpace').style.display = 'block';
+        document.getElementById('lockNowBtn').style.display = 'inline-block';
+        renderSquad();
+        renderFeed();
+      } else {
+        document.getElementById('gateError').textContent = 'Wrong passcode! Only the 4 of us allowed 🚫';
+      }
+    }
+
+    document.getElementById('enterBtn').addEventListener('click', tryEnter);
+    document.getElementById('passInput').addEventListener('keypress', function (e) { if (e.key === 'Enter') tryEnter(); });
+
+    document.getElementById('lockNowBtn').addEventListener('click', function () {
+      document.getElementById('mainSpace').style.display = 'none';
+      document.getElementById('lockNowBtn').style.display = 'none';
+      document.getElementById('gateCard').style.display = 'block';
+    });
+
+    document.getElementById('squadBar').addEventListener('click', function (e) {
+      const card = e.target.closest('.friend-badge');
+      if (!card) return;
+      const idx = Number(card.getAttribute('data-idx'));
+      const updated = prompt('Enter name for this member:', friends[idx]);
+      if (updated && updated.trim()) {
+        friends[idx] = updated.trim();
+        saveAll();
+        renderSquad();
+        renderFeed();
+      }
+    });
+
+    document.getElementById('postBtn').addEventListener('click', function () {
+      const authorIdx = Number(document.getElementById('authorSelect').value);
+      const type = document.getElementById('typeSelect').value;
+      const titleEl = document.getElementById('postTitle');
+      const textEl = document.getElementById('postText');
+      const fileEl = document.getElementById('postFile');
+
+      const title = titleEl.value.trim();
+      const text = textEl.value.trim();
+      const file = fileEl.files[0];
+
+      if (!title && !text && !file) {
+        alert('Add a title, message, or file first!');
+        return;
+      }
+
+      let mediaUrl = '';
+      let mediaType = '';
+      if (file) {
+        mediaUrl = URL.createObjectURL(file);
+        mediaType = file.type;
+      }
+
+      posts.unshift({
+        id: Date.now(),
+        authorIdx: authorIdx,
+        type: type,
+        title: title,
+        text: text,
+        mediaUrl: mediaUrl,
+        mediaType: mediaType
+      });
+
+      saveAll();
+      titleEl.value = '';
+      textEl.value = '';
+      fileEl.value = '';
+      renderFeed();
+    });
+
+    document.getElementById('filterBar').addEventListener('click', function (e) {
+      const btn = e.target.closest('.pill-btn');
+      if (!btn) return;
+      activeFilter = btn.getAttribute('data-filter');
+      document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderFeed();
+    });
+
+    document.getElementById('feedList').addEventListener('click', function (e) {
+      const del = e.target.closest('.btn-del');
+      if (!del) return;
+      const id = Number(del.getAttribute('data-id'));
+      posts = posts.filter(p => p.id !== id);
+      saveAll();
+      renderFeed();
+    });
+  </script>
+</body>
+</html>
